@@ -208,11 +208,47 @@
     "lighting": "Cinematic ambient studio lighting"
   },
   "C65": {
-    "desc": "A relaxed, nautical-inspired smart-casual staple featuring a tailored silhouette and classic trousers.",
+    "desc": "The ensemble is completed with a voluminous, floor-length white tulle skirt that is fully lined and subtly embroidered with delicate, sparkling gold snowflakes, capturing the magic of a vintage toy theatre ballerina.",
     "lighting": "Cinematic ambient studio lighting"
   },
   "C36": {
     "desc": "scholar robe in crimson velvet with silver cloud embroidery",
     "lighting": "Warm Golden and Scarlet"
+  },
+  "C66": {
+    "desc": "A cozy, oversized cream and ruby-red Fair Isle knit sweater with a high crew neckline and long, slightly puffed sleeves.",
+    "lighting": "Cinematic ambient studio lighting"
+  },
+  "C67": {
+    "desc": "A classic red and green tartan plaid flannel shirt, fully buttoned to the collar and neatly tucked into a high-waisted, A-line black midi skirt",
+    "lighting": "Cinematic ambient studio lighting"
+  },
+  "C68": {
+    "desc": "A deep burgundy velvet midi dress featuring a high, ruffled mock neckline and elegant bishop sleeves that gather at the wrists.",
+    "lighting": "Cinematic ambient studio lighting"
+  },
+  "C69": {
+    "desc": "A thick, cable-knit sweater dress in a rich evergreen hue, featuring a modest turtleneck and long, ribbed sleeves.",
+    "lighting": "Cinematic ambient studio lighting"
+  },
+  "C70": {
+    "desc": "An elegant, floor-length pristine white satin gown with long, tailored sleeves and a high, delicate lace neckline.",
+    "lighting": "Cinematic ambient studio lighting"
+  },
+  "C71": {
+    "desc": "A sophisticated, elegant outfit featuring a tailored deep emerald green velvet blazer with classic gold military-style buttons.",
+    "lighting": "Cinematic ambient studio lighting"
+  },
+  "C72": {
+    "desc": "A smart-casual look featuring a classic red-and-white Fair Isle patterned knit vest worn over a pristine, long-sleeve white dress shirt buttoned fully to the collar.",
+    "lighting": "Cinematic ambient studio lighting"
+  },
+  "C73": {
+    "desc": "A refined, festive outfit featuring a tailored burgundy wool suit jacket worn over a high-collared cream turtleneck sweater.",
+    "lighting": "Cinematic ambient studio lighting"
+  },
+  "C74": {
+    "desc": "A classic, conservative holiday outfit centered around a thick, luxurious deep evergreen cable-knit sweater.",
+    "lighting": "Cinematic ambient studio lighting"
   }
 }

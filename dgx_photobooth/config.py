@@ -54,6 +54,30 @@ _default_mode = "remote" if platform.system() == "Linux" else "local"
 DEPLOY_MODE = os.environ.get("DEPLOY_MODE", _default_mode).strip().lower()
 
 
+def _detect_video_comfy_address():
+    """
+    Determine the ComfyUI address for video generation (dgx_photobooth):
+    - Priority 1: Explicit override via COMFY_VIDEO_ADDRESS or COMFY_SERVER_ADDRESS
+    - Priority 2: Check if Spark 2 (default 192.168.200.2:8189) is reachable on 200G link
+    - Priority 3: Fall back to local ComfyUI video instance
+    """
+    env_server = os.environ.get("COMFY_VIDEO_ADDRESS") or os.environ.get("COMFY_SERVER_ADDRESS")
+    if env_server:
+        return env_server.strip()
+
+    spark2_ip = os.environ.get("SPARK2_IP", "192.168.200.2").strip()
+    if spark2_ip:
+        import socket
+        try:
+            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+                s.settimeout(0.2)
+                if s.connect_ex((spark2_ip, 8189)) == 0:
+                    return f"{spark2_ip}:8189"
+        except Exception:
+            pass
+
+    return _detect_local_comfy_port()
+
 def _detect_local_comfy_port():
     """
     Determine the local ComfyUI address for video generation (dgx_photobooth):
@@ -97,8 +121,8 @@ PROFILES = {
         # ComfyUI output
         "COMFY_OUTPUT_DIR": os.environ.get("COMFY_OUTPUT_DIR", "/app/ComfyUI/output" if os.path.exists("/app/ComfyUI") else ("/home/ai-cc/Documents/projects/ComfyUI/output" if platform.system() == "Linux" else "C:/Users/Brandon/Documents/comfy/ComfyUI/output")),
 
-        # ComfyUI API address (same machine)
-        "COMFY_SERVER_ADDRESS": _detect_local_comfy_port(),
+        # ComfyUI API address (same machine or Spark 2)
+        "COMFY_SERVER_ADDRESS": _detect_video_comfy_address(),
     },
     "remote": {
         # Receiver runs on the DGX / Linux machine
@@ -109,8 +133,8 @@ PROFILES = {
         # ComfyUI output on Linux
         "COMFY_OUTPUT_DIR": os.environ.get("COMFY_OUTPUT_DIR", "/app/ComfyUI/output" if os.path.exists("/app/ComfyUI") else "/home/ai-cc/Documents/projects/ComfyUI/output"),
 
-        # ComfyUI API address (same machine as receiver)
-        "COMFY_SERVER_ADDRESS": "127.0.0.1:8189",
+        # ComfyUI API address (same machine as receiver or Spark 2)
+        "COMFY_SERVER_ADDRESS": _detect_video_comfy_address(),
     },
     "hybrid": {
         # Receiver runs on local Windows machine

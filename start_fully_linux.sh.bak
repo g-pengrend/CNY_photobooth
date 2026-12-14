@@ -1,0 +1,13 @@
+#!/bin/bash
+# Redirect to categorized launcher in deploy/linux_mac/
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+chmod +x "$DIR/deploy/linux_mac/"*.sh 2>/dev/null
+
+SPARK2_IP="${SPARK2_IP:-192.168.200.2}"
+if ping -c 1 -W 1 "$SPARK2_IP" > /dev/null 2>&1; then
+    echo "⚡ Detected secondary Spark node at $SPARK2_IP. Launching in Dual-Spark Cluster mode..."
+    exec bash "$DIR/deploy/linux_mac/2_dual_spark_cluster.sh" "$@"
+else
+    echo "Single-machine detected. Launching in standalone full system mode..."
+    exec bash "$DIR/deploy/linux_mac/1_standalone_full_system.sh" "$@"
+fi

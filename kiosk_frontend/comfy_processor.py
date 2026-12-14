@@ -12,6 +12,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import uuid
 from PIL import Image
 import websocket
 from face_analysis import generate_lucky_number_from_face
@@ -639,10 +640,12 @@ def build_qwen21_head_swap_workflow(
     }
 
 
-def queue_prompt_on(target_server, prompt, workflow=None):
+def queue_prompt_on(target_server, prompt, workflow=None, client_id=None):
     """Queue a ComfyUI prompt on a specific server host:port."""
     host = _norm_server_host(target_server)
     payload = {"prompt": prompt}
+    if client_id:
+        payload["client_id"] = client_id
     if workflow:
         payload["extra_data"] = {"extra_pnginfo": {"workflow": workflow}}
 
@@ -836,59 +839,148 @@ def _save_generated_image(image):
     return output_filename
 
 
-def queue_prompt(prompt, workflow=None):
-    return queue_prompt_on(server_address, prompt, workflow=workflow)
+def queue_prompt(prompt, workflow=None, client_id=None):
+    return queue_prompt_on(server_address, prompt, workflow=workflow, client_id=client_id)
 
-def get_image(prompt_id):
-    import time
-    ws = websocket.WebSocket()
-    ws.connect(f"ws://{server_address}/ws")
+
+def _fetch_history_image(host, prompt_id):
+    """Check /history/{prompt_id} for completion/error or saved output images."""
+    try:
+        with urllib.request.urlopen(f"http://{host}/history/{prompt_id}", timeout=5) as resp:
+            hist = json.loads(resp.read())
+    except Exception:
+        return None, False, None
+
+    if prompt_id not in hist:
+        return None, False, None
+
+    entry = hist[prompt_id]
+    status = entry.get("status", {})
+    if status.get("status_str") == "error":
+        return None, True, f"ComfyUI execution error on {host}: {json.dumps(status)}"
+
+    outputs = entry.get("outputs", {})
+    for node_out in outputs.values():
+        images = node_out.get("images") if isinstance(node_out, dict) else None
+        if images:
+            img_info = images[0]
+            qs = urllib.parse.urlencode({
+                "filename": img_info.get("filename", ""),
+                "subfolder": img_info.get("subfolder", ""),
+                "type": img_info.get("type", "output"),
+            })
+            try:
+                with urllib.request.urlopen(f"http://{host}/view?{qs}", timeout=15) as img_resp:
+                    return Image.open(io.BytesIO(img_resp.read())), True, None
+            except Exception as e:
+                print(f"Error fetching history image from /view: {e}")
+
+    return None, bool(status.get("completed", False)), None
+
+
+def get_image(prompt_id, ws=None, timeout=240):
+    host = _norm_server_host(server_address)
+    if ws is None:
+        ws = websocket.WebSocket()
+        ws.connect(f"ws://{host}/ws")
+
+    ws.settimeout(1.0)
     print(f"Waiting for image data for prompt ID: {prompt_id}")
     execution_complete = False
+    completed_at = None
     start_time = time.time()
-    timeout = 240  # 240 second (4 minute) timeout to allow for first-run model loading
-    
-    while True:
-        # Check for timeout
-        if time.time() - start_time > timeout:
-            print("Timeout waiting for image")
-            ws.close()
-            return None
-            
-        try:
-            message = ws.recv()
-        except Exception as e:
-            print(f"Error receiving message: {e}")
-            break
-            
-        if isinstance(message, str):
-            data = json.loads(message)
-            if data['type'] == 'executing':
-                print(f"Received message: {data}")
-                if data['data']['node'] is None and data['data']['prompt_id'] == prompt_id:
-                    print("Execution completed, waiting for image data...")
-                    execution_complete = True
-                    # Continue listening for image
-        elif isinstance(message, bytes):
-            print(f"Received binary data: {len(message)} bytes")
+
+    try:
+        while True:
+            now = time.time()
+            if now - start_time > timeout:
+                print("Timeout waiting for image")
+                return None
+
             try:
-                image = Image.open(io.BytesIO(message[8:])) # skip first 8 bytes (message type)
-                print(f"Successfully parsed image: {image.size}, {image.mode}")
-                ws.close()
-                return image
+                message = ws.recv()
+            except websocket.WebSocketTimeoutException:
+                img, is_done, err = _fetch_history_image(host, prompt_id)
+                if err:
+                    print(err)
+                    return None
+                if img is not None:
+                    print(f"Fetched completed image from /history fallback: {img.size}, {img.mode}")
+                    return img
+                if is_done:
+                    if completed_at is None:
+                        completed_at = now
+                    elif now - completed_at > 5.0:
+                        print(f"Prompt {prompt_id} completed without image output; stopping wait")
+                        return None
+                continue
             except Exception as e:
-                print(f"Error parsing image: {e}")
-                # Try without skipping bytes
+                print(f"Error receiving message: {e}")
+                break
+
+            if isinstance(message, str):
+                data = json.loads(message)
+                if data.get('type') == 'executing':
+                    print(f"Received message: {data}")
+                    exec_data = data.get('data', {})
+                    if exec_data.get('node') is None and exec_data.get('prompt_id') == prompt_id:
+                        print("Execution completed, waiting for image data...")
+                        execution_complete = True
+                        completed_at = time.time()
+                elif data.get('type') == 'execution_error':
+                    err_data = data.get('data', {})
+                    if err_data.get('prompt_id') == prompt_id:
+                        print(f"ComfyUI execution_error: {err_data}")
+                        return None
+            elif isinstance(message, bytes):
+                print(f"Received binary data: {len(message)} bytes")
                 try:
-                    image = Image.open(io.BytesIO(message))
-                    print(f"Successfully parsed image (no skip): {image.size}, {image.mode}")
-                    ws.close()
+                    image = Image.open(io.BytesIO(message[8:]))  # skip first 8 bytes (message type)
+                    print(f"Successfully parsed image: {image.size}, {image.mode}")
                     return image
-                except Exception as e2:
-                    print(f"Error parsing image (no skip): {e2}")
-        
-    ws.close()
+                except Exception as e:
+                    print(f"Error parsing image: {e}")
+                    # Try without skipping bytes
+                    try:
+                        image = Image.open(io.BytesIO(message))
+                        print(f"Successfully parsed image (no skip): {image.size}, {image.mode}")
+                        return image
+                    except Exception as e2:
+                        print(f"Error parsing image (no skip): {e2}")
+    finally:
+        try:
+            ws.close()
+        except Exception:
+            pass
+
     return None
+
+
+def run_prompt_and_get_image(prompt, workflow=None, timeout=240):
+    """Connect WebSocket with a client_id BEFORE queuing so fast completions cannot be missed."""
+    host = _norm_server_host(server_address)
+    client_id = str(uuid.uuid4())
+    ws = websocket.WebSocket()
+    ws.connect(f"ws://{host}/ws?clientId={client_id}")
+    try:
+        response = queue_prompt(prompt, workflow=workflow, client_id=client_id)
+    except Exception:
+        try:
+            ws.close()
+        except Exception:
+            pass
+        raise
+
+    prompt_id = response.get("prompt_id")
+    if not prompt_id:
+        try:
+            ws.close()
+        except Exception:
+            pass
+        raise RuntimeError("ComfyUI did not return a prompt_id")
+
+    print(f"Prompt queued with ID: {prompt_id} (client_id={client_id})")
+    return prompt_id, get_image(prompt_id, ws=ws, timeout=timeout)
 
 def process_image(
     input_image_path,
@@ -1014,12 +1106,7 @@ def process_image(
             return False, None, "Failed to run Qwen 2.1 head swap."
 
         # Default Playful De-Aging path (ZIT + ReActor)
-        response = queue_prompt(workflow, workflow)
-        prompt_id = response['prompt_id']
-        print(f"Prompt queued with ID: {prompt_id}")
-
-        # Get generated image
-        image = get_image(prompt_id)
+        prompt_id, image = run_prompt_and_get_image(workflow, workflow)
         if image:
             return True, _save_generated_image(image), None
         else:

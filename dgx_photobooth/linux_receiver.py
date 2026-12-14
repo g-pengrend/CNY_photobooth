@@ -39,8 +39,38 @@ os.makedirs(OUTPUT_FOLDER, exist_ok=True)
 app = Flask(__name__, template_folder=os.path.join(base_dir, 'templates'))
 
 # --- Global State ---
+JOBS_FILE = os.path.join(base_dir, 'jobs_history.json')
 JOBS = []  # List of dicts
 JOBS_LOCK = threading.Lock()
+
+
+def _save_jobs_locked():
+    """Persist JOBS to disk atomically (caller must hold JOBS_LOCK)."""
+    tmp_path = f"{JOBS_FILE}.tmp"
+    try:
+        with open(tmp_path, 'w', encoding='utf-8') as f:
+            json.dump(JOBS, f, indent=2)
+        os.replace(tmp_path, JOBS_FILE)
+    except Exception as e:
+        print(f"⚠️ Failed to save jobs history: {e}")
+
+
+def _load_jobs():
+    """Load persisted JOBS from disk on startup."""
+    if not os.path.exists(JOBS_FILE):
+        return []
+    try:
+        with open(JOBS_FILE, 'r', encoding='utf-8') as f:
+            data = json.load(f)
+        if isinstance(data, list):
+            print(f"📂 Loaded {len(data)} persisted jobs from {JOBS_FILE}")
+            return data
+    except Exception as e:
+        print(f"⚠️ Failed to load jobs history: {e}")
+    return []
+
+
+JOBS = _load_jobs()
 
 # --- ComfyUI Helper Functions ---
 def queue_prompt(prompt, workflow=None):
@@ -157,15 +187,20 @@ def check_comfy_status():
 
                     # Update status
                     with JOBS_LOCK:
+                        changed = False
                         for j in JOBS:
                             if j['id'] == prompt_id:
                                 if found_video:
                                     j['video_filename'] = found_video
                                     j['status'] = 'completed'
+                                    changed = True
                                     print(f"🎉 Job {prompt_id} completed. Video: {found_video}")
                                 else:
                                     j['status'] = 'failed'
+                                    changed = True
                                     print(f"⚠️ Job {prompt_id} finished but no video output found.")
+                        if changed:
+                            _save_jobs_locked()
                                     
         except Exception as e:
             print(f"Status check loop error: {e}")
@@ -220,6 +255,7 @@ def trigger_linux_workflow(uploaded_path, generated_path, orig_filename, gen_fil
             with JOBS_LOCK:
                 job_entry["status"] = "failed"
                 job_entry["error"] = f"Workflow file not found: {workflow_file}"
+                _save_jobs_locked()
         return False
     
     try:
@@ -361,6 +397,7 @@ def trigger_linux_workflow(uploaded_path, generated_path, orig_filename, gen_fil
                     job_entry["id"] = prompt_id
                     job_entry["prompt_id"] = prompt_id
                     job_entry["status"] = "pending"
+                    _save_jobs_locked()
             else:
                 new_job = {
                     "id": prompt_id,
@@ -373,6 +410,7 @@ def trigger_linux_workflow(uploaded_path, generated_path, orig_filename, gen_fil
                 }
                 with JOBS_LOCK:
                     JOBS.append(new_job)
+                    _save_jobs_locked()
                 
             return True
         else:
@@ -381,6 +419,7 @@ def trigger_linux_workflow(uploaded_path, generated_path, orig_filename, gen_fil
                 with JOBS_LOCK:
                     job_entry["status"] = "failed"
                     job_entry["error"] = "Failed to connect to ComfyUI or invalid prompt response."
+                    _save_jobs_locked()
             return False
             
     except Exception as e:
@@ -389,6 +428,7 @@ def trigger_linux_workflow(uploaded_path, generated_path, orig_filename, gen_fil
             with JOBS_LOCK:
                 job_entry["status"] = "failed"
                 job_entry["error"] = str(e)
+                _save_jobs_locked()
         return False
 
 # get_local_ip is now imported from config.py
@@ -501,6 +541,7 @@ def receive_workflow_data():
     }
     with JOBS_LOCK:
         JOBS.append(job_entry)
+        _save_jobs_locked()
 
     thread = threading.Thread(target=trigger_linux_workflow, args=(orig_path, gen_path, orig_filename, gen_filename, theme, job_entry))
     thread.start()
@@ -552,6 +593,7 @@ def receive_print_only():
     
     with JOBS_LOCK:
         JOBS.append(new_job)
+        _save_jobs_locked()
 
     # Enqueue for edge print agents (Mode 1 & Mode 2)
     add_to_print_queue(new_job["id"], f"/uploads/{gen_filename}")

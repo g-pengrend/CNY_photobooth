@@ -6,7 +6,7 @@ import time
 from PIL import Image
 import shutil
 
-from comfy_processor import queue_prompt, get_image
+from comfy_processor import run_prompt_and_get_image
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 TEMPLATES_DIR = os.path.join(BASE_DIR, "admin", "asset_templates")
@@ -113,13 +113,8 @@ def generate_asset_image(asset_type, middle_prompt, gender="unisex", seed=None):
     print(f"🎨 [AssetGen] Queuing {asset_type} generation with seed: {gen_seed}")
 
     try:
-        response = queue_prompt(workflow)
-        prompt_id = response.get("prompt_id")
-        if not prompt_id:
-            return {"success": False, "error": "ComfyUI did not return a prompt_id"}
-
-        # Listen on websocket for image
-        img = get_image(prompt_id)
+        # Connect WebSocket with client_id BEFORE queuing so fast completions cannot be missed
+        _, img = run_prompt_and_get_image(workflow)
         if not img:
             return {"success": False, "error": "Failed to receive generated image from ComfyUI (timeout or disconnected)"}
 
