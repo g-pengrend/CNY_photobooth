@@ -1,0 +1,99 @@
+{
+  "slug": "merry-christmas-gilded-atelier",
+  "title": "Merry Christmas",
+  "subtitle": "A candlelit Christmas portrait, framed in brass and snowfall",
+  "badge": "Merry & Bright",
+  "icon": "🎄",
+  "description": "Step beneath a canopy of swaying baubles and guttering candlelight into a Victorian Christmas workshop. Your portrait is gilded, garlanded, and dusted with snow before your eyes.",
+  "cta": "Begin the Magic",
+  "status": "live",
+  "isUnsavedDraft": false,
+  "features": {
+    "luckyNumber": false,
+    "filmStrip": false,
+    "genderFilter": true,
+    "faceModeSelection": true
+  },
+  "background": {
+    "type": "particles",
+    "floatingIcons": [
+      "✨",
+      "⭐",
+      "🎉",
+      "✦"
+    ],
+    "filmStrip": false
+  },
+  "style": {
+    "fontFamily": "'Cinzel', 'Cormorant Garamond', serif",
+    "googleFontUrl": "https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap",
+    "colors": {
+      "background": "#05130d",
+      "accent": "#ffcf5c",
+      "text": "#f7f1e1",
+      "primary": "#0d2a1c",
+      "accentGlow": "rgba(255, 207, 92, 0.25)",
+      "surface": "rgba(255, 255, 255, 0.05)",
+      "surfaceBorder": "rgba(255, 207, 92, 0.3)"
+    },
+    "gradients": {
+      "radialBackground": "radial-gradient(circle at 50% 50%, rgba(255, 207, 92, 0.25) 0%, transparent 70%)",
+      "primaryButton": "linear-gradient(135deg, #0d2a1c 0%, #ffcf5c 100%)"
+    }
+  },
+  "waitingExperience": {
+    "title": "Making Christmas Magic…",
+    "subtitle": "Your Christmas portrait is being gilded by hand",
+    "sequence": [
+      {
+        "text": "Lighting the first candle…",
+        "delay": 500,
+        "color": "#ffcf5c"
+      },
+      {
+        "text": "Hanging the golden baubles…",
+        "delay": 3500,
+        "color": "#f7f1e1"
+      },
+      {
+        "text": "Weaving the evergreen garland…",
+        "delay": 7000,
+        "color": "#ffcf5c"
+      },
+      {
+        "text": "Letting the first snow settle…",
+        "delay": 10500,
+        "color": "#f7f1e1"
+      },
+      {
+        "text": "Sealing your portrait in wax…",
+        "delay": 14000,
+        "color": "#ffcf5c"
+      }
+    ],
+    "completionMessage": "Merry Christmas — Your Portrait Awaits"
+  },
+  "promptTemplate": {
+    "framing": "Medium shot, waist up shot of",
+    "maleStyle": "Simple classic holiday sweater over a collared shirt.",
+    "femaleStyle": "Simple elegant festive red dress with long sleeves.",
+    "borderStyle": "A simple, elegant border overlay featuring a clean white and soft crimson aesthetic. The frame is adorned with a minimalist, delicate garland of frosted pine needles and small, glowing warm-white fairy lights. The corners feature subtle, classic red ribbons and a few elegant gold baubles. The design uses a gentle transparent glassmorphism edge to blend seamlessly into the background without covering the subject.",
+    "topTitle": "Merry Christmas",
+    "topTitleStyle": "Displayed in a clean, classic, bold sans-serif font in pure white, with a soft, warm golden glow.",
+    "subtitle": "Happy Holidays 2026",
+    "subtitleStyle": "Rendered in a smaller, elegant, minimalist gold serif font directly below the title.",
+    "bottomTitle": "Season's Greetings",
+    "bottomTitleStyle": "Written in a simple, elegant, festive red script font, anchored at the bottom center.",
+    "typoStyle": "All typography is cleanly integrated with a soft warm glow.",
+    "atmosphere": "Soft, warm, inviting lighting with a gentle festive glow. Light snowfall and subtle bokeh in the background. Classic red, green, and gold color palette. 8k resolution, photorealistic finish.",
+    "includeLuckyNum": false,
+    "rawPrompt": "Medium shot, waist up shot of a \"gender\" \"gender_style\" with \"pose\" for a concept photo, dressed in \"clothes_style\". The setting is \"background\". A simple, elegant border overlay featuring a clean white and soft crimson aesthetic. The frame is adorned with a minimalist, delicate garland of frosted pine needles and small, glowing warm-white fairy lights. The corners feature subtle, classic red ribbons and a few elegant gold baubles. The design uses a gentle transparent glassmorphism edge to blend seamlessly into the background without covering the subject. At the top-center apex, the title \"Merry Christmas\" is Displayed in a clean, classic, bold sans-serif font in pure white, with a soft, warm golden glow., followed by the years \"Happy Holidays 2026\" Rendered in a smaller, elegant, minimalist gold serif font directly below the title.. At the bottom-center, overlayed above the image, anchored within the ornate border, the title \"Season's Greetings\" is Written in a simple, elegant, festive red script font, anchored at the bottom center.. All typography is cleanly integrated with a soft warm glow. Soft, warm, inviting lighting with a gentle festive glow. Light snowfall and subtle bokeh in the background. Classic red, green, and gold color palette. 8k resolution, photorealistic finish. Upper body shot, large clear face positioned cleanly below the top title banner, shallow depth of field."
+  },
+  "atmosphereMode": "advanced",
+  "morphProfile": {
+    "morphVfx": "swirling peppermint-gold ribbon tornado, glowing fairy-wand starlight trails, and sparkling frosted snow-globe crystals",
+    "morphLighting": "Emerald Green, Crimson Red, and Warm Gold",
+    "morphAudio": "crisp winter frost shimmer building into a soaring sleigh-bell magical whoosh and glittering holiday chime burst",
+    "morphStyle": "flashy"
+  }
+}

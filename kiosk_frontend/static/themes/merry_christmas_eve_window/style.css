@@ -1,0 +1,129 @@
+:root {
+  --bg-color: #06182b;
+  --accent-color: #ffc857;
+  --primary-color: #0f4d33;
+}
+.persistent-decorations { position: fixed; inset: 0; overflow: hidden; z-index: 1; }
+.persistent-decorations, .persistent-decorations * { pointer-events: none !important; box-sizing: border-box; }
+.persistent-decorations > * { position: absolute; }
+.xmas-defs { width: 0; height: 0; }
+
+/* Light */
+.aurora {
+  inset: -10vmin -20% auto; height: 48vmin; filter: blur(5vmin); opacity: .4;
+  background:
+    radial-gradient(ellipse 30% 60% at 30% 40%, #2ee59d, transparent 70%),
+    radial-gradient(ellipse 35% 50% at 70% 35%, #3aa0ff, transparent 70%);
+  animation: aurora 12s ease-in-out infinite alternate;
+}
+.hearth-glow {
+  inset: auto 0 0; height: 30vmin;
+  background: radial-gradient(ellipse at 50% 100%, rgba(255,170,70,.35), transparent 70%);
+}
+.moon {
+  top: 12vmin; left: 20vmin; width: 11vmin; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%, #fffdf2, #ffe7a8);
+  box-shadow: 0 0 8vmin 2vmin rgba(255,231,168,.35);
+}
+.frost {
+  inset: 0;
+  background:
+    radial-gradient(circle at 0 0, rgba(225,242,255,.35), transparent 22vmin),
+    radial-gradient(circle at 100% 0, rgba(225,242,255,.35), transparent 22vmin),
+    radial-gradient(circle at 0 100%, rgba(225,242,255,.3), transparent 18vmin),
+    radial-gradient(circle at 100% 100%, rgba(225,242,255,.3), transparent 18vmin);
+  box-shadow: inset 0 0 6vmin rgba(190,225,255,.25);
+}
+
+/* Garland, bulbs and baubles */
+.garland-swag { top: 0; left: 0; width: 100%; display: flex; }
+.swag { flex: 1; min-width: 0; aspect-ratio: 270 / 120; overflow: visible; }
+.b1, .b2, .b3 { filter: drop-shadow(0 0 6px currentColor); fill: currentColor; animation: twinkle 1.8s ease-in-out infinite; }
+.b1 { color: #ff5263; }
+.b2 { color: #ffd166; animation-delay: -.6s; }
+.b3 { color: #72d6ff; animation-delay: -1.2s; }
+
+.bauble {
+  top: 0; left: var(--x); width: var(--size); height: calc(var(--len) + var(--size));
+  transform-origin: 50% 0; animation: sway var(--t) ease-in-out infinite alternate;
+}
+.bauble.right { left: auto; right: var(--x); }
+.bauble::before { content: ""; position: absolute; left: 50%; top: 0; width: 2px; height: var(--len); background: #ffdc8a; }
+.bauble::after {
+  content: ""; position: absolute; bottom: 0; width: var(--size); height: var(--size); border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #fff 0 5%, var(--c) 30%, #16070c 120%);
+  border-top: .8vmin solid #ffc857; box-shadow: 0 0 3vmin var(--c);
+}
+
+/* Sky traveller */
+.sleigh-flight { top: 10vmin; left: 0; width: 44vmin; animation: flight 22s linear infinite; }
+.sleigh-flight svg { display: block; width: 100%; overflow: visible; }
+.red-nose { filter: drop-shadow(0 0 7px #ff2a3d); animation: twinkle 1.2s infinite; }
+
+/* Floor scene */
+.snowdrifts { left: 0; bottom: 0; width: 100%; height: 8vmin; }
+.corner-tree { bottom: 3vmin; width: 19vmin; aspect-ratio: 200 / 280; overflow: visible; }
+.corner-tree.left { left: -1vmin; }
+.corner-tree.right { right: -1vmin; }
+.tree-star { filter: drop-shadow(0 0 10px #ffc857); animation: twinkle 2.6s infinite; }
+.rails {
+  left: 0; bottom: 2.4vmin; width: 100%; height: .8vmin; border-top: 2px solid #8a6a3d;
+  background: repeating-linear-gradient(90deg, #6b4a2b 0 1vmin, transparent 1vmin 3vmin);
+}
+.toy-train { left: 0; bottom: 2.8vmin; width: 40vmin; animation: chug 28s linear infinite; }
+.toy-train svg { display: block; width: 100%; }
+.wheels circle { stroke-dasharray: 6 4; animation: roll .5s linear infinite; }
+.puff {
+  position: absolute; left: 82%; top: -1vmin; width: 3vmin; height: 3vmin; border-radius: 50%;
+  background: #fff; opacity: 0; animation: puff 2.4s ease-out infinite;
+}
+.puff:nth-child(2) { animation-delay: -.8s; }
+.puff:nth-child(3) { animation-delay: -1.6s; }
+
+/* Three depths of snow, thinned over the touch area */
+.snowfall {
+  inset: 0;
+  -webkit-mask-image: radial-gradient(ellipse 50% 42% at 50% 50%, rgba(0,0,0,.2) 60%, #000);
+  mask-image: radial-gradient(ellipse 50% 42% at 50% 50%, rgba(0,0,0,.2) 60%, #000);
+}
+.snow {
+  position: absolute; inset: calc(var(--h) * -1) -40px 0;
+  background-size: var(--w) var(--h);
+  background-image:
+    radial-gradient(circle at 12% 18%, #fff 0 var(--r), transparent calc(var(--r) + 1px)),
+    radial-gradient(circle at 68% 7%, #fff 0 var(--r), transparent calc(var(--r) + 1px)),
+    radial-gradient(circle at 41% 52%, #fff 0 var(--r), transparent calc(var(--r) + 1px)),
+    radial-gradient(circle at 87% 66%, #fff 0 var(--r), transparent calc(var(--r) + 1px)),
+    radial-gradient(circle at 23% 83%, #fff 0 var(--r), transparent calc(var(--r) + 1px));
+  animation: fall var(--t) linear infinite, drift 5s ease-in-out infinite alternate;
+}
+.snow.far  { --w: 230px; --h: 260px; --r: 1px; --t: 18s; opacity: .45; }
+.snow.mid  { --w: 370px; --h: 410px; --r: 2.2px; --t: 15s; opacity: .7; animation-delay: 0s, -2s; }
+.snow.near { --w: 610px; --h: 670px; --r: 4px; --t: 12s; opacity: .9; animation-delay: 0s, -4s; }
+
+/* Physics */
+@keyframes fall { to { transform: translateY(var(--h)); } }
+@keyframes drift { from { translate: -30px 0; } to { translate: 30px 0; } }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes aurora { to { transform: translateX(8%) skewX(-12deg); opacity: .6; } }
+@keyframes flight {
+  0% { transform: translate(-50vmin, 4vmin) rotate(-4deg); }
+  30% { transform: translate(40vw, -2vmin) rotate(0deg); }
+  60%, 100% { transform: translate(110vw, -6vmin) rotate(-6deg); }
+}
+@keyframes chug { from { transform: translateX(-45vmin); } to { transform: translateX(110vw); } }
+@keyframes roll { to { stroke-dashoffset: -20; } }
+@keyframes puff {
+  0% { transform: translate(0, 0) scale(.4); opacity: .8; }
+  100% { transform: translate(-8vmin, -7vmin) scale(1.8); opacity: 0; }
+}
+
+@media (orientation: portrait) {
+  .swag:nth-child(n+5) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .persistent-decorations * { animation: none !important; }
+  .sleigh-flight { transform: translateX(45vw); }
+  .toy-train { transform: translateX(30vw); }
+}

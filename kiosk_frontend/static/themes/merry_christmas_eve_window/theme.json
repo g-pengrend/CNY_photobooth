@@ -1,0 +1,99 @@
+{
+  "slug": "merry_christmas_eve_window",
+  "title": "A Very Merry Christmas",
+  "subtitle": "The snow is falling and the sleigh is out",
+  "badge": "Santa’s Nice List",
+  "icon": "🎄",
+  "description": "Step up to a frosted window where the trees are lit, the toy train is running and Santa is crossing the moon. Strike your merriest pose and take home a portrait wrapped in Christmas Eve magic.",
+  "cta": "Unwrap My Portrait",
+  "status": "live",
+  "isUnsavedDraft": false,
+  "features": {
+    "luckyNumber": false,
+    "filmStrip": false,
+    "genderFilter": true,
+    "faceModeSelection": true
+  },
+  "background": {
+    "type": "particles",
+    "floatingIcons": [
+      "✨",
+      "⭐",
+      "🎉",
+      "✦"
+    ],
+    "filmStrip": false
+  },
+  "style": {
+    "fontFamily": "'Berkshire Swash', cursive",
+    "googleFontUrl": "https://fonts.googleapis.com/css2?family=Berkshire+Swash&display=swap",
+    "colors": {
+      "background": "#06182b",
+      "accent": "#ffc857",
+      "text": "#f7fbff",
+      "primary": "#0f4d33",
+      "accentGlow": "rgba(255, 200, 87, 0.25)",
+      "surface": "rgba(255, 255, 255, 0.05)",
+      "surfaceBorder": "rgba(255, 200, 87, 0.3)"
+    },
+    "gradients": {
+      "radialBackground": "radial-gradient(circle at 50% 50%, rgba(255, 200, 87, 0.25) 0%, transparent 70%)",
+      "primaryButton": "linear-gradient(135deg, #0f4d33 0%, #ffc857 100%)"
+    }
+  },
+  "waitingExperience": {
+    "title": "The Elves Are Busy...",
+    "subtitle": "Wrapping your photo into a Christmas keepsake",
+    "sequence": [
+      {
+        "text": "Step 1: Lighting the tree",
+        "delay": 500,
+        "color": "#ffc857"
+      },
+      {
+        "text": "Step 2: Shaking fresh snow from the clouds",
+        "delay": 3500,
+        "color": "#f7fbff"
+      },
+      {
+        "text": "Step 3: Checking the Nice List twice",
+        "delay": 7000,
+        "color": "#ffc857"
+      },
+      {
+        "text": "Step 4: Harnessing the reindeer",
+        "delay": 10500,
+        "color": "#f7fbff"
+      },
+      {
+        "text": "Step 5: Tying the ribbon",
+        "delay": 14000,
+        "color": "#ffc857"
+      }
+    ],
+    "completionMessage": "Merry Christmas!"
+  },
+  "promptTemplate": {
+    "framing": "Medium shot, waist-up portrait of",
+    "maleStyle": "neatly groomed hair, fresh healthy complexion, warm confident smile, bright lively eyes and relaxed, charismatic holiday charm",
+    "femaleStyle": "softly polished hair, fresh luminous complexion, joyful natural smile, bright sparkling eyes and radiant, graceful holiday charm",
+    "borderStyle": "Elegant minimalist Christmas photobooth border, slim double-line champagne-gold inner frame with softly rounded corners, lush natural evergreen pine sprigs clustered in the two upper corners and trailing lightly down the outer edges, small accents of cranberry berries, matte red and brushed gold baubles, delicate warm white fairy lights woven through the pine, a light dusting of frost on the glass-like edges, a translucent frosted deep-green glass crest centered along the bottom with a fine gold rim, wide open uncluttered center, clean calm headroom across the top 18 percent for the title, balanced symmetrical luxury holiday design",
+    "topTitle": "Merry Christmas",
+    "topTitleStyle": "rendered in a flowing champagne-gold foil calligraphy script with a gentle raised bevel, warm rim light and a soft deep-green shadow for crisp contrast",
+    "subtitle": "Happy Holidays 2026",
+    "subtitleStyle": "set directly below the title in a small, refined ivory serif with generous letter spacing, flanked by two thin gold hairlines",
+    "bottomTitle": "Season's Greetings",
+    "bottomTitleStyle": "displayed in graceful luminous gold script, centered on the frosted deep-green glass crest and finished with a single small holly sprig",
+    "typoStyle": "All typography is softly backlit with a warm golden glow and seamlessly integrated into the frame, with the title in the clean top banner and the crest text anchored along the lower border.",
+    "atmosphere": "Upper body shot, large clear face positioned cleanly below the top title banner, shallow depth of field, 85mm portrait lens at f/1.8, soft warm key light with gentle golden volumetric glow, creamy bokeh of Christmas tree lights in the background, fine snow drifting softly behind the subject, palette of deep evergreen, cranberry red, champagne gold and snow white, subtle glassmorphism on the frame, natural skin texture, 8k resolution, photorealistic finish",
+    "includeLuckyNum": false,
+    "rawPrompt": "Medium shot, waist-up portrait of a \"gender\" \"gender_style\" with \"pose\" for a concept photo, dressed in \"clothes_style\". The setting is \"background\". Elegant minimalist Christmas photobooth border, slim double-line champagne-gold inner frame with softly rounded corners, lush natural evergreen pine sprigs clustered in the two upper corners and trailing lightly down the outer edges, small accents of cranberry berries, matte red and brushed gold baubles, delicate warm white fairy lights woven through the pine, a light dusting of frost on the glass-like edges, a translucent frosted deep-green glass crest centered along the bottom with a fine gold rim, wide open uncluttered center, clean calm headroom across the top 18 percent for the title, balanced symmetrical luxury holiday design At the top-center apex, the title \"Merry Christmas\" is rendered in a flowing champagne-gold foil calligraphy script with a gentle raised bevel, warm rim light and a soft deep-green shadow for crisp contrast, followed by the years \"Happy Holidays 2026\" set directly below the title in a small, refined ivory serif with generous letter spacing, flanked by two thin gold hairlines. At the bottom-center, overlayed above the image, anchored within the ornate border, the title \"Season's Greetings\" is displayed in graceful luminous gold script, centered on the frosted deep-green glass crest and finished with a single small holly sprig. All typography is softly backlit with a warm golden glow and seamlessly integrated into the frame, with the title in the clean top banner and the crest text anchored along the lower border. Upper body shot, large clear face positioned cleanly below the top title banner, shallow depth of field, 85mm portrait lens at f/1.8, soft warm key light with gentle golden volumetric glow, creamy bokeh of Christmas tree lights in the background, fine snow drifting softly behind the subject, palette of deep evergreen, cranberry red, champagne gold and snow white, subtle glassmorphism on the frame, natural skin texture, 8k resolution, photorealistic finish"
+  },
+  "atmosphereMode": "advanced",
+  "morphProfile": {
+    "morphVfx": "cranberry satin and champagne-gold ribbons spiral up around the torso, untie into a burst of glowing snow crystals and pine-needle sparks, then settle into a halo of warm fairy-light bokeh in the background",
+    "morphLighting": "Champagne Gold, Cranberry Red, and Evergreen Emerald",
+    "morphAudio": "soft sleigh bells and a crystalline shimmer swelling into a silky ribbon whoosh, finishing on a bright celebratory chime",
+    "morphStyle": "flashy"
+  }
+}
