@@ -1,20 +1,4 @@
 {
-  "C74": {
-    "desc": "A classic, conservative holiday outfit centered around a thick, luxurious deep evergreen cable-knit sweater.",
-    "lighting": "Champagne Gold, Cranberry Red, and Evergreen Emerald"
-  },
-  "C73": {
-    "desc": "A refined, festive outfit featuring a tailored burgundy wool suit jacket worn over a high-collared cream turtleneck sweater.",
-    "lighting": "Champagne Gold, Cranberry Red, and Evergreen Emerald"
-  },
-  "C72": {
-    "desc": "A smart-casual look featuring a classic red-and-white Fair Isle patterned knit vest worn over a pristine, long-sleeve white dress shirt buttoned fully to the collar.",
-    "lighting": "Champagne Gold, Cranberry Red, and Evergreen Emerald"
-  },
-  "C71": {
-    "desc": "A sophisticated, elegant outfit featuring a tailored deep emerald green velvet blazer with classic gold military-style buttons.",
-    "lighting": "Champagne Gold, Cranberry Red, and Evergreen Emerald"
-  },
   "C70": {
     "desc": "An elegant, floor-length pristine white satin gown with long, tailored sleeves and a high, delicate lace neckline.",
     "lighting": "Champagne Gold, Cranberry Red, and Evergreen Emerald"
@@ -38,5 +22,149 @@
   "C65": {
     "desc": "The ensemble is completed with a voluminous, floor-length white tulle skirt that is fully lined and subtly embroidered with delicate, sparkling gold snowflakes, capturing the magic of a vintage toy theatre ballerina.",
     "lighting": "Champagne Gold, Cranberry Red, and Evergreen Emerald"
+  },
+  "C111": {
+    "desc": "A polished summer layer for a holiday party.",
+    "lighting": "Crisp Ivory, Festive Red, and Warm Gold"
+  },
+  "C110": {
+    "desc": "A light knit that brings winter patterns into summer.",
+    "lighting": "Crisp Ivory and Festive Red"
+  },
+  "C106": {
+    "desc": "A fun tee with Santa catching a wave.",
+    "lighting": "Crisp White, Turquoise, and Festive Red"
+  },
+  "C107": {
+    "desc": "A smart polo with understated festive details.",
+    "lighting": "Forest Green and Warm Gold"
+  },
+  "C108": {
+    "desc": "An evening beach shirt with twinkling palm prints.",
+    "lighting": "Midnight Navy, Warm Gold, and Festive Red"
+  },
+  "C109": {
+    "desc": "A playful shirt with a sweet seasonal print.",
+    "lighting": "Festive Red and Warm Gold"
+  },
+  "C105": {
+    "desc": "A bright tropical shirt with Christmas charm.",
+    "lighting": "Festive Red, Crisp White, and Warm Gold"
+  },
+  "C104": {
+    "desc": "Cream open-weave cotton sweater over an opaque white collared blouse, with three-quarter sleeves and small embroidered gold stars. It has a relaxed shape with a straight hip-length hem.",
+    "lighting": "Crisp White and Warm Gold"
+  },
+  "C103": {
+    "desc": "A breezy oversized shirt with candy cane colors.",
+    "lighting": "Festive Red and Crisp White"
+  },
+  "C102": {
+    "desc": "A polished summer layer in a rich festive green.",
+    "lighting": "Crisp Ivory, Warm Gold, and Festive Red"
+  },
+  "C98": {
+    "desc": "A cool mint top with a touch of winter.",
+    "lighting": "Crisp White and Pearl White"
+  },
+  "C99": {
+    "desc": "A crisp, buttoned-up shirt with festive collar details.",
+    "lighting": "Crisp Ivory and Festive Red"
+  },
+  "C100": {
+    "desc": "A light layered knit with bright holiday blooms.",
+    "lighting": "Crisp Ivory and Festive Red"
+  },
+  "C101": {
+    "desc": "White crew-neck tee with a playful Santa print under an open pale chambray overshirt. The sleeves are rolled to the forearm, and both layers finish at the hip.",
+    "lighting": "Crisp White and Warm Gold"
+  },
+  "C97": {
+    "desc": "A relaxed denim-blue shirt with botanical details.",
+    "lighting": "Festive Red and Warm Gold"
+  },
+  "C96": {
+    "desc": "Airy ivory kimono-style jacket with large red poinsettias and green leaves along wide elbow-length sleeves. It is worn open over a sage-green high-neck top with a slim gold waist tie.",
+    "lighting": "Crisp Ivory, Festive Red, and Warm Gold"
+  },
+  "C95": {
+    "desc": "Soft white crew-neck tee with a colorful print of Santa in sunglasses",
+    "lighting": "Crisp White and Festive Red"
+  },
+  "C94": {
+    "desc": "A breezy striped shirt with a sweet holiday feel.",
+    "lighting": "Festive Red and Crisp White"
+  },
+  "C90": {
+    "desc": "A classic winter knit with crisp snowflake patterns.",
+    "lighting": "Midnight Navy and Warm Gold"
+  },
+  "C91": {
+    "desc": "A playful sweatshirt with a sweet bakery theme.",
+    "lighting": "Crisp White and Warm Gold"
+  },
+  "C92": {
+    "desc": "A cool-toned winter jacket inspired by northern lights.",
+    "lighting": "Midnight Teal, Crisp White, and Violet"
+  },
+  "C93": {
+    "desc": "The traditional red suit with plush white trim.",
+    "lighting": "Festive Red, Crisp White, and Warm Gold"
+  },
+  "C89": {
+    "desc": "A smart, easygoing look with a subtle golden accent.",
+    "lighting": "Midnight Navy, Crisp Ivory, and Warm Gold"
+  },
+  "C88": {
+    "desc": "A rugged winter layer made for market wandering.",
+    "lighting": "Festive Red and Warm Gold"
+  },
+  "C86": {
+    "desc": "A fluffy, comfy pullover with a soft wintry feel.",
+    "lighting": "Warm Festive Gold"
+  },
+  "C82": {
+    "desc": "A polished green coat dress with festive gold accents.",
+    "lighting": "Crisp Ivory, Warm Gold, and Festive Red"
+  },
+  "C83": {
+    "desc": "A regal military-style jacket inspired by the holiday classic.",
+    "lighting": "Scarlet, Warm Gold, and Midnight Navy"
+  },
+  "C84": {
+    "desc": "A bright, snug layered look for a winter market stroll.",
+    "lighting": "Festive Red and Crisp Ivory"
+  },
+  "C85": {
+    "desc": "A smart-casual look with a touch of holiday shine.",
+    "lighting": "Champagne Gold and Warm Gold"
+  },
+  "C81": {
+    "desc": "A graceful ivory capelet with shimmering northern-light accents.",
+    "lighting": "Crisp Ivory, Emerald Green, and Violet"
+  },
+  "C80": {
+    "desc": "A sweet and cheerful knit inspired by holiday baking.",
+    "lighting": "Festive Red and Crisp White"
+  },
+  "C79": {
+    "desc": "A playful tartan pinafore with storybook charm.",
+    "lighting": "Festive Red and Crisp Ivory"
+  },
+  "C78": {
+    "desc": "A cosy cream knit with a soft, wintry feel.",
+    "lighting": "Pearl White and Burgundy"
+  },
+  "C75": {
+    "desc": "A rich velvet dress with warm, classic holiday charm.",
+    "lighting": "Warm Gold and Amber"
+  },
+  "C76": {
+    "desc": "A cheerful red winter coat with soft snowy trim.",
+    "lighting": "Scarlet, Crisp White, and Warm Gold"
+  },
+  "C77": {
+    "desc": "An elegant black velvet look with shimmering gold detail.",
+    "lighting": "Champagne Gold and Warm Gold"
   }
 }

@@ -98,5 +98,105 @@
     "generated_filename": "received_1796787034_gen_P39_C66_B51_b607d534_generated.png",
     "video_filename": "video/job_1796787034_3058_00001_.mp4",
     "timestamp": 1796787034.5169702
+  },
+  {
+    "id": "job_1797474596_5950",
+    "prompt_id": null,
+    "status": "failed",
+    "theme": "uits",
+    "original_filename": "received_1797474596_orig_original.jpg",
+    "generated_filename": "received_1797474596_gen_P02_C04_B04_25184601_generated.png",
+    "video_filename": null,
+    "timestamp": 1797474596.4375381,
+    "error": "Failed to connect to ComfyUI or invalid prompt response."
+  },
+  {
+    "id": "job_1797474694_3063",
+    "prompt_id": null,
+    "status": "failed",
+    "theme": "open-air-photobooth",
+    "original_filename": "received_1797474694_orig_original.jpg",
+    "generated_filename": "received_1797474694_gen_P05_C19_B46_e5e0bfce_generated.png",
+    "video_filename": null,
+    "timestamp": 1797474694.6370206,
+    "error": "Failed to connect to ComfyUI or invalid prompt response."
+  },
+  {
+    "id": "print_1797474708_8754",
+    "status": "completed",
+    "original_filename": "received_1797474708_orig_original.jpg",
+    "generated_filename": "received_1797474708_gen_PRINT_P05_C19_B46_e5e0bfce.png",
+    "video_filename": null,
+    "timestamp": 1797474708.192968,
+    "print_only": true
+  },
+  {
+    "id": "job_1797474794_9555",
+    "prompt_id": null,
+    "status": "failed",
+    "theme": "merry_christmas_eve_window",
+    "original_filename": "received_1797474794_orig_original.jpg",
+    "generated_filename": "received_1797474794_gen_P23_C71_B48_586ab076_generated.png",
+    "video_filename": null,
+    "timestamp": 1797474794.2033856,
+    "error": "Failed to connect to ComfyUI or invalid prompt response."
+  },
+  {
+    "id": "print_1797474797_9724",
+    "status": "completed",
+    "original_filename": "received_1797474797_orig_original.jpg",
+    "generated_filename": "received_1797474797_gen_PRINT_P23_C71_B48_586ab076.png",
+    "video_filename": null,
+    "timestamp": 1797474797.5268598,
+    "print_only": true
+  },
+  {
+    "id": "job_1797474877_1990",
+    "prompt_id": null,
+    "status": "failed",
+    "theme": "merry_christmas_eve_window",
+    "original_filename": "received_1797474877_orig_original.jpg",
+    "generated_filename": "received_1797474877_gen_P02_C71_B48_322d8dbf_generated.png",
+    "video_filename": null,
+    "timestamp": 1797474877.7328143,
+    "error": "Failed to connect to ComfyUI or invalid prompt response."
+  },
+  {
+    "id": "print_1797475001_8528",
+    "status": "completed",
+    "original_filename": "received_1797475001_orig_original.jpg",
+    "generated_filename": "received_1797475001_gen_PRINT_P02_C71_B48_322d8dbf.png",
+    "video_filename": null,
+    "timestamp": 1797475001.933126,
+    "print_only": true
+  },
+  {
+    "id": "job_1797475642_2334",
+    "prompt_id": null,
+    "status": "failed",
+    "theme": "merry_christmas_eve_window",
+    "original_filename": "received_1797475642_orig_original.jpg",
+    "generated_filename": "received_1797475642_gen_P20_C72_B48_d9120a99_generated.png",
+    "video_filename": null,
+    "timestamp": 1797475642.7299473,
+    "error": "Failed to connect to ComfyUI or invalid prompt response."
+  },
+  {
+    "id": "print_1797475973_2872",
+    "status": "completed",
+    "original_filename": "received_1797475973_orig_original.jpg",
+    "generated_filename": "received_1797475973_gen_PRINT_P23_C108_B57_de69c128.png",
+    "video_filename": null,
+    "timestamp": 1797475973.4293141,
+    "print_only": true
+  },
+  {
+    "id": "print_1797476066_7766",
+    "status": "completed",
+    "original_filename": "received_1797476066_orig_original.jpg",
+    "generated_filename": "received_1797476066_gen_PRINT_P23_C88_B54_500ea02e.png",
+    "video_filename": null,
+    "timestamp": 1797476066.9808035,
+    "print_only": true
   }
 ]
