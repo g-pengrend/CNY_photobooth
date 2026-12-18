@@ -1,0 +1,99 @@
+{
+  "slug": "a-very-merry-christmas",
+  "title": "A Very Merry Christmas",
+  "subtitle": "Where Christmas Memories Come to Life",
+  "badge": "The Christmas Collection",
+  "icon": "🎄",
+  "description": "Step into a beautiful Christmas wonderland filled with decorated trees, sparkling ornaments, golden lights, and gentle snowfall. Celebrate the season and capture unforgettable festive memories.",
+  "cta": "Capture the Magic",
+  "status": "live",
+  "isUnsavedDraft": false,
+  "features": {
+    "luckyNumber": false,
+    "filmStrip": false,
+    "genderFilter": true,
+    "faceModeSelection": true
+  },
+  "background": {
+    "type": "particles",
+    "floatingIcons": [
+      "✨",
+      "⭐",
+      "🎉",
+      "✦"
+    ],
+    "filmStrip": false
+  },
+  "style": {
+    "fontFamily": "'Cormorant Garamond', serif",
+    "googleFontUrl": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap",
+    "colors": {
+      "background": "#09251b",
+      "accent": "#e5c47f",
+      "text": "#fff8e9",
+      "primary": "#185438",
+      "accentGlow": "rgba(229, 196, 127, 0.25)",
+      "surface": "rgba(255, 255, 255, 0.05)",
+      "surfaceBorder": "rgba(229, 196, 127, 0.3)"
+    },
+    "gradients": {
+      "radialBackground": "radial-gradient(circle at 50% 50%, rgba(229, 196, 127, 0.25) 0%, transparent 70%)",
+      "primaryButton": "linear-gradient(135deg, #185438 0%, #e5c47f 100%)"
+    }
+  },
+  "waitingExperience": {
+    "title": "Creating Christmas Magic...",
+    "subtitle": "Your festive memories are coming to life",
+    "sequence": [
+      {
+        "text": "Preparing your Christmas wonderland...",
+        "delay": 500,
+        "color": "#e5c47f"
+      },
+      {
+        "text": "Decorating with Christmas sparkle...",
+        "delay": 3500,
+        "color": "#fff8e9"
+      },
+      {
+        "text": "Adding a little festive magic...",
+        "delay": 7000,
+        "color": "#e5c47f"
+      },
+      {
+        "text": "Making your memories shine...",
+        "delay": 10500,
+        "color": "#fff8e9"
+      },
+      {
+        "text": "Almost ready...",
+        "delay": 14000,
+        "color": "#e5c47f"
+      }
+    ],
+    "completionMessage": "Merry Christmas!"
+  },
+  "promptTemplate": {
+    "framing": "Extreme Close up shot of",
+    "maleStyle": "asian, fit and charismatic",
+    "femaleStyle": "charismatic, radiant and photogenic",
+    "borderStyle": "The image features a modern graphic overlay with a translucent frosted-glass border forming a frame.",
+    "topTitle": "New Event Photobooth",
+    "topTitleStyle": "",
+    "subtitle": "Virtual Try-On Experience",
+    "subtitleStyle": "",
+    "bottomTitle": "Special Edition",
+    "bottomTitleStyle": "",
+    "typoStyle": "",
+    "atmosphere": "Upper body shot, large clear face positioned cleanly below the top title banner, shallow depth of field, 8k.",
+    "includeLuckyNum": false,
+    "rawPrompt": "Extreme Close up shot of a \"gender\" \"gender_style\" with \"pose\" for a concept photo, dressed in \"clothes_style\". The setting is \"background\". The image features a modern graphic overlay with a translucent frosted-glass border forming a frame. At the top-center apex, the title \"New Event Photobooth\" is rendered in stylish typography, followed by the years \"Virtual Try-On Experience\" elegantly etched directly below it. At the bottom-center, overlayed above the image, anchored within the ornate border, the title \"Special Edition\" is displayed in bold calligraphy. Upper body shot, large clear face positioned cleanly below the top title banner, shallow depth of field, 8k."
+  },
+  "morphProfile": {
+    "morphVfx": "dazzling color-matched energy ribbons, swirling luminous stardust trails, and sparkling bokeh particles",
+    "morphLighting": "Warm Festive Gold and Radiant Ambient Light",
+    "morphAudio": "shimmering energy buildup into a crisp magical whoosh, dazzling sparkle cascade, and warm festive ambience",
+    "morphStyle": "flashy"
+  },
+  "atmosphereMode": "advanced"
+}

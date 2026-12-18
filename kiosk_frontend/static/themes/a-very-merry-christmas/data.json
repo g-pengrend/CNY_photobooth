@@ -1,0 +1,138 @@
+{
+  "backgrounds": [],
+  "clothes": [
+    {
+      "id": "nordic-breeze-knit",
+      "code": "C110",
+      "title": "Nordic Breeze Knit",
+      "description": "A light knit that brings winter patterns into summer.",
+      "image": "/static/themes/master/images/clothes/nordic-breeze-knit.png",
+      "prompt": "Ivory cotton-knit short-sleeve polo with a red-and-green Nordic snowflake band across the chest. It has a soft open collar and ribbed cuffs and waistband.",
+      "prompt_modifier": "Ivory cotton-knit short-sleeve polo with a red-and-green Nordic snowflake band across the chest. It has a soft open collar and ribbed cuffs and waistband.",
+      "category": "male",
+      "lighting": "Crisp Ivory and Festive Red"
+    },
+    {
+      "id": "surfing-santa-tee",
+      "code": "C106",
+      "title": "Surfing Santa Tee",
+      "description": "A fun tee with Santa catching a wave.",
+      "image": "/static/themes/master/images/clothes/surfing-santa-tee.png",
+      "prompt": "White crew-neck tee with a vibrant print of Santa surfing a turquoise wave. An open red linen overshirt with rolled sleeves adds a relaxed layer.",
+      "prompt_modifier": "White crew-neck tee with a vibrant print of Santa surfing a turquoise wave. An open red linen overshirt with rolled sleeves adds a relaxed layer.",
+      "category": "male",
+      "lighting": "Crisp White, Turquoise, and Festive Red"
+    },
+    {
+      "id": "cranberry-holly-polo",
+      "code": "C107",
+      "title": "Cranberry Holly Polo",
+      "description": "A smart polo with understated festive details.",
+      "image": "/static/themes/master/images/clothes/cranberry-holly-polo.png",
+      "prompt": "Cranberry pique polo with a ribbed collar tipped in cream and forest green. It has fitted short sleeves, a three-button placket and an embroidered holly sprig on the chest.",
+      "prompt_modifier": "Cranberry pique polo with a ribbed collar tipped in cream and forest green. It has fitted short sleeves, a three-button placket and an embroidered holly sprig on the chest.",
+      "category": "male",
+      "lighting": "Forest Green and Warm Gold"
+    },
+    {
+      "id": "palm-lights-resort",
+      "code": "C108",
+      "title": "Palm Lights Resort",
+      "description": "An evening beach shirt with twinkling palm prints.",
+      "image": "/static/themes/master/images/clothes/palm-lights-resort.png",
+      "prompt": "Navy resort shirt printed with palm trees wrapped in warm golden Christmas lights and small red gifts. It features an open camp collar, short sleeves and dark buttons.",
+      "prompt_modifier": "Navy resort shirt printed with palm trees wrapped in warm golden Christmas lights and small red gifts. It features an open camp collar, short sleeves and dark buttons.",
+      "category": "male",
+      "lighting": "Midnight Navy, Warm Gold, and Festive Red"
+    },
+    {
+      "id": "gingerbread-camp-shirt",
+      "code": "C109",
+      "title": "Gingerbread Camp Shirt",
+      "description": "A playful shirt with a sweet seasonal print.",
+      "image": "/static/themes/master/images/clothes/gingerbread-camp-shirt.png",
+      "prompt": ": Cream camp-collar shirt scattered with tiny gingerbread figures, peppermints and green sprigs. It has loose short sleeves, wooden buttons and contrast red piping.",
+      "prompt_modifier": ": Cream camp-collar shirt scattered with tiny gingerbread figures, peppermints and green sprigs. It has loose short sleeves, wooden buttons and contrast red piping.",
+      "category": "male",
+      "lighting": "Festive Red and Warm Gold"
+    },
+    {
+      "id": "gingerbread-sweatshirt",
+      "code": "C91",
+      "title": "Gingerbread Sweatshirt",
+      "description": "A playful sweatshirt with a sweet bakery theme.",
+      "image": "/static/themes/master/images/clothes/gingerbread-sweatshirt.png",
+      "prompt": "Oversized oatmeal sweatshirt with a ribbed crew neckline and a cheerful embroidered gingerbread figure on the chest. A white shirt collar peeks out at the neck, and candy-striped ribbing finishes the cuffs and waist.",
+      "prompt_modifier": "Oversized oatmeal sweatshirt with a ribbed crew neckline and a cheerful embroidered gingerbread figure on the chest. A white shirt collar peeks out at the neck, and candy-striped ribbing finishes the cuffs and waist.",
+      "category": "male",
+      "lighting": "Crisp White and Warm Gold"
+    },
+    {
+      "id": "mistletoe-chambray",
+      "code": "C97",
+      "title": "Mistletoe Chambray",
+      "description": "A relaxed denim-blue shirt with botanical details.",
+      "image": "/static/themes/master/images/clothes/mistletoe-chambray.png",
+      "prompt": "Lightweight pale chambray shirt with mistletoe sprigs embroidered on the collar and shoulders. Sleeves are rolled to the elbow with red button tabs, and a tan woven belt cinches the waist.",
+      "prompt_modifier": "Lightweight pale chambray shirt with mistletoe sprigs embroidered on the collar and shoulders. Sleeves are rolled to the elbow with red button tabs, and a tan woven belt cinches the waist.",
+      "category": "female",
+      "lighting": "Festive Red and Warm Gold"
+    },
+    {
+      "id": "poinsettia-kimono-layer",
+      "code": "C96",
+      "title": "Poinsettia Kimono Layer",
+      "description": "Airy ivory kimono-style jacket with large red poinsettias and green leaves along wide elbow-length sleeves. It is worn open over a sage-green high-neck top with a slim gold waist tie.",
+      "image": "/static/themes/master/images/clothes/poinsettia-kimono-layer.png",
+      "prompt": "Airy ivory kimono-style jacket with large red poinsettias and green leaves along wide elbow-length sleeves. It is worn open over a sage-green high-neck top with a slim gold waist tie.",
+      "prompt_modifier": "Airy ivory kimono-style jacket with large red poinsettias and green leaves along wide elbow-length sleeves. It is worn open over a sage-green high-neck top with a slim gold waist tie.",
+      "category": "female",
+      "lighting": "Crisp Ivory, Festive Red, and Warm Gold"
+    },
+    {
+      "id": "tropical-santa-tee",
+      "code": "C95",
+      "title": "Tropical Santa Tee",
+      "description": "Soft white crew-neck tee with a colorful print of Santa in sunglasses",
+      "image": "/static/themes/master/images/clothes/tropical-santa-tee.png",
+      "prompt": "Soft white crew-neck tee with a colorful print of Santa in sunglasses beneath palm fronds. It has ribbed short sleeves and is neatly tucked into a woven red belt at the waist.",
+      "prompt_modifier": "Soft white crew-neck tee with a colorful print of Santa in sunglasses beneath palm fronds. It has ribbed short sleeves and is neatly tucked into a woven red belt at the waist.",
+      "category": "female",
+      "lighting": "Crisp White and Festive Red"
+    },
+    {
+      "id": "candy-cane-linen",
+      "code": "C94",
+      "title": "Candy Cane Linen",
+      "description": "A breezy striped shirt with a sweet holiday feel.",
+      "image": "/static/themes/master/images/clothes/candy-cane-linen.png",
+      "prompt": "Red-and-white pinstripe linen shirt with a pointed collar, buttoned front and relaxed short sleeves with turned cuffs. The hem ties in a neat knot at the waist, and a small candy cane is embroidered on the chest pocket.",
+      "prompt_modifier": "Red-and-white pinstripe linen shirt with a pointed collar, buttoned front and relaxed short sleeves with turned cuffs. The hem ties in a neat knot at the waist, and a small candy cane is embroidered on the chest pocket.",
+      "category": "female",
+      "lighting": "Festive Red and Crisp White"
+    },
+    {
+      "id": "poinsettia-cardigan",
+      "code": "C100",
+      "title": "Poinsettia Cardigan",
+      "description": "A light layered knit with bright holiday blooms.",
+      "image": "/static/themes/master/images/clothes/poinsettia-cardigan.png",
+      "prompt": "Lightweight ivory cotton cardigan with embroidered red poinsettias and elbow-length sleeves, buttoned over a sage-green crew-neck top. It ends in a ribbed hip-length hem.",
+      "prompt_modifier": "Lightweight ivory cotton cardigan with embroidered red poinsettias and elbow-length sleeves, buttoned over a sage-green crew-neck top. It ends in a ribbed hip-length hem.",
+      "category": "female",
+      "lighting": "Crisp Ivory and Festive Red"
+    },
+    {
+      "id": "santa-tee-overshirt",
+      "code": "C101",
+      "title": "Santa Tee Overshirt",
+      "description": "White crew-neck tee with a playful Santa print under an open pale chambray overshirt. The sleeves are rolled to the forearm, and both layers finish at the hip.",
+      "image": "/static/themes/master/images/clothes/santa-tee-overshirt.png",
+      "prompt": "White crew-neck tee with a playful Santa print under an open pale chambray overshirt. The sleeves are rolled to the forearm, and both layers finish at the hip.",
+      "prompt_modifier": "White crew-neck tee with a playful Santa print under an open pale chambray overshirt. The sleeves are rolled to the forearm, and both layers finish at the hip.",
+      "category": "female",
+      "lighting": "Crisp White and Warm Gold"
+    }
+  ],
+  "poses": []
+}
