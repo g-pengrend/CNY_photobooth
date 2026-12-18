@@ -8,6 +8,7 @@
 SESSION="${SESSION:-photobooth}"
 SPARK2_IP="${SPARK2_IP:-192.168.200.2}"
 SPARK2_USER="${SPARK2_USER:-ai-cc}"
+QWEN4_SERVICE="${QWEN4_SERVICE:-qwengine.service}"
 MODE="${1:-dual}"
 
 shutdown() {
@@ -33,11 +34,17 @@ shutdown() {
     sudo -n sh -c 'sync; echo 3 > /proc/sys/vm/drop_caches' 2>/dev/null || true
     sudo -n swapoff -a 2>/dev/null && sudo -n swapon -a 2>/dev/null || true
     tmux kill-session -t "$SESSION" 2>/dev/null || true
+    # Restore the qwen4 LLM server now that the booth has released memory
+    if [ "$(systemctl --user show -p LoadState --value "$QWEN4_SERVICE" 2>/dev/null)" = "loaded" ]; then
+        echo "Restoring qwen4 ($QWEN4_SERVICE)..."
+        systemctl --user start "$QWEN4_SERVICE" 2>/dev/null || true
+    fi
     exit 0
 }
 
-# Trap INT (Ctrl+C), TERM, and EXIT
-trap shutdown INT TERM EXIT
+# Trap INT (Ctrl+C), TERM, EXIT and HUP (e.g. tmux kill-session) so the
+# qwen4/Monarch restore always runs on any documented stop path.
+trap shutdown INT TERM EXIT HUP
 
 clear
 echo "=========================================="
