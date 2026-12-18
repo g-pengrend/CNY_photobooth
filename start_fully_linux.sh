@@ -43,6 +43,36 @@ SPARK2_PORT=8189
 STRONGER_NOTE=""
 SESSION="photobooth"
 
+# ---- qwen4 LLM server lifecycle --------------------------
+# The photobooth needs the unified memory, so the qwen4 server
+# (qwengine.service, :8083) is stopped on launch and restored
+# on exit. Override with: QWEN4_SERVICE=other.service ./start_fully_linux.sh
+QWEN4_SERVICE="${QWEN4_SERVICE:-qwengine.service}"
+
+qwen4_unit_exists(){
+    [ "$(systemctl --user show -p LoadState --value "$QWEN4_SERVICE" 2>/dev/null)" = "loaded" ]
+}
+
+qwen4_stop(){
+    log "Stopping qwen4 ($QWEN4_SERVICE) to free memory for the photobooth..."
+    if qwen4_unit_exists; then
+        # Clean stop suppresses the unit's Restart=always; a bare pkill
+        # would let systemd bring it back after RestartSec.
+        systemctl --user stop "$QWEN4_SERVICE" 2>/dev/null || true
+    fi
+    # Also catch stray (non-service) instances.
+    pkill -f 'qwengine-serve --model-dir' 2>/dev/null || true
+}
+
+qwen4_start(){
+    if qwen4_unit_exists; then
+        log "Restoring qwen4 ($QWEN4_SERVICE)..."
+        systemctl --user start "$QWEN4_SERVICE" 2>/dev/null || true
+    else
+        log "⚠️ unit $QWEN4_SERVICE not found; qwen4 not restored."
+    fi
+}
+
 # ---- 1. Build the candidate address list ------------------
 CANDIDATES=()
 # (a) explicit override, pinned highest
@@ -164,6 +194,11 @@ if [ "${1:-}" = "--check" ]; then
     else
         log "  Monarch    : not configured"
     fi
+    if qwen4_unit_exists; then
+        log "  qwen4      : $QWEN4_SERVICE loaded (stops on launch, restored on exit)"
+    else
+        log "  qwen4      : $QWEN4_SERVICE unit not found (stray qwengine-serve still killed)"
+    fi
     log "  Candidates probed (first answer wins):"
     for cand in "${CANDIDATES[@]}"; do
         if [ -n "${GPU_REPLY[$cand]:-}" ]; then
@@ -199,6 +234,8 @@ clean_start_purge(){
         log "Stopping gbrain-nightly-judge to free unified memory..."
         docker stop gbrain-nightly-judge >/dev/null 2>&1 || true
     fi
+    # Stop the qwen4 LLM server so the booth gets the unified memory
+    qwen4_stop
     # Flush lingering swap and page cache if passwordless sudo is available
     sudo -n sh -c 'sync; echo 3 > /proc/sys/vm/drop_caches' 2>/dev/null || true
     sudo -n swapoff -a 2>/dev/null && sudo -n swapon -a 2>/dev/null || true
@@ -277,7 +314,7 @@ launch_dual(){
 
     # Pane 6: Control script
     chmod +x "$PROJECT_DIR/deploy/linux_mac/cluster_control.sh"
-    tmux split-window -t "$SESSION:0" "MONARCH_WAS_UP='$MONARCH_WAS_UP' DGXM_BIN='$DGXM_BIN' SPARK2_IP='$SPARK2_IP' SPARK2_USER='$SPARK2_USER' '$PROJECT_DIR/deploy/linux_mac/cluster_control.sh' dual"
+    tmux split-window -t "$SESSION:0" "MONARCH_WAS_UP='$MONARCH_WAS_UP' DGXM_BIN='$DGXM_BIN' SPARK2_IP='$SPARK2_IP' SPARK2_USER='$SPARK2_USER' QWEN4_SERVICE='$QWEN4_SERVICE' '$PROJECT_DIR/deploy/linux_mac/cluster_control.sh' dual"
     tmux select-layout -t "$SESSION" tiled
     tmux select-pane -t "$SESSION:0.6" -T "Control Panel (Ctrl+C to Stop)"
 
@@ -357,7 +394,7 @@ launch_standalone(){
 
     # Control script
     chmod +x "$PROJECT_DIR/deploy/linux_mac/cluster_control.sh"
-    tmux split-window -t "$SESSION:0" "MONARCH_WAS_UP='$MONARCH_WAS_UP' DGXM_BIN='$DGXM_BIN' '$PROJECT_DIR/deploy/linux_mac/cluster_control.sh' standalone"
+    tmux split-window -t "$SESSION:0" "MONARCH_WAS_UP='$MONARCH_WAS_UP' DGXM_BIN='$DGXM_BIN' QWEN4_SERVICE='$QWEN4_SERVICE' '$PROJECT_DIR/deploy/linux_mac/cluster_control.sh' standalone"
     tmux select-layout -t "$SESSION" tiled
     tmux select-pane -t "$SESSION:0.6" -T "Control Panel (Ctrl+C to Stop)"
 
@@ -378,7 +415,7 @@ launch_standalone(){
 }
 
 # ---- 4. Dispatch -------------------------------------------
-trap 'monarch_up_if_needed; exit 130' INT TERM
+trap 'qwen4_start; monarch_up_if_needed; exit 130' INT TERM
 clean_start_purge
 case "$MODE" in
     dual)          launch_dual "$@" ;;
